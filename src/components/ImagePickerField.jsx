@@ -2,7 +2,7 @@ import React from "react";
 import {View, Text, Image, Button} from "react-native";
 import * as ImagePicker from "expo-image-picker";
 
-export default function ImagePickerField ({label = "Foto", value, onChange}) => {
+export default function ImagePickerField ({label = "Foto", value, onChange}) {
     async function pickFromGallery() {
         const r = await ImagePicker.launchImageLibraryAsync({
             mediaTypes: ImagePicker.MediaTypeOptions.Images,
@@ -24,13 +24,10 @@ export default function ImagePickerField ({label = "Foto", value, onChange}) => 
         <View style={{gap: 9}}>
             <Text>{label}</Text>
             {value ? <Image source={{uri: value}} style={{width: 120, height: 120, borderRadius: 8}} />
-            : <View style={{width: 120, height: 10, borderWidth: 1, borderBlockColor: "#ccc", borderRadius: 8, alignItems: "center", justifyContent: "center"}}
-                <Text>Sem Foto</Text>
-            </View>
+            :   <View style={{width: 120, height: 120, borderWidth: 1, borderBlockColor: "#ccc", borderRadius: 8, alignItems: "center", justifyContent: "center"}}>
+                <Text>Sem FOto</Text>
+                </View>
             }
-            <Button title="Escolher da galeria" onPress={pickFromGallery} />
-            <View style={{height: 10}} />
-            <Button title="Tirar foto" onPress={pickFromCamera} />
         </View>
     )
 }
